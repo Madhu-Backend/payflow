@@ -1,0 +1,32 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: payflow-monolith
+
+  datasource:
+    url: jdbc:h2:mem:payflow;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+
+  sql:
+    init:
+      mode: always
+      # Each module ships its own schema file. This is the "one schema per context" boundary.
+      schema-locations:
+        - classpath:db/schema/account.sql
+        - classpath:db/schema/payment.sql
+        - classpath:db/schema/ledger.sql
+        - classpath:db/schema/fraud.sql
+        - classpath:db/schema/notification.sql
+
+logging:
+  level:
+    org.hibernate.SQL: info

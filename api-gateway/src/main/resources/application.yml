@@ -1,0 +1,27 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        # --- The cutover: /api/notifications/** now goes to the new service. ---
+        # To see the "before" state, delete this route: everything then falls through to the monolith.
+        - id: notification-service
+          uri: http://localhost:8082
+          predicates:
+            - Path=/api/notifications/**
+
+        # Everything else still goes to the monolith, unchanged.
+        - id: monolith
+          uri: http://localhost:8080
+          predicates:
+            - Path=/**
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,gateway

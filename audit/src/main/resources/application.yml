@@ -1,0 +1,4 @@
+payflow:
+  audit:
+    enabled: true
+    application-name: audit-service
